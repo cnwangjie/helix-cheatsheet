@@ -4,12 +4,17 @@ A single-page, print-ready **A4 cheat sheet** for the [Helix editor](https://hel
 
 Two versions:
 
-| | Preview | Best for |
+| | File | Best for |
 |---|---|---|
-| **Black & white** | `helix-cheatsheet-bw.pdf` | Printing — light-gray headers, thin rules, no solid-black areas (won't smudge on most printers) |
-| **Color** | `helix-cheatsheet-color.pdf` | Screen / color printing — mode-coded colored headers |
+| **Black & white** | [`helix-cheatsheet-bw.pdf`](https://github.com/cnwangjie/helix-cheatsheet/blob/main/helix-cheatsheet-bw.pdf) | Printing — light-gray headers, thin rules, no solid-black areas (won't smudge on most printers) |
+| **Color** | [`helix-cheatsheet-color.pdf`](https://github.com/cnwangjie/helix-cheatsheet/blob/main/helix-cheatsheet-color.pdf) | Screen / color printing — mode-coded colored headers |
 
 Just grab the PDF and print it on A4 (enable *Background graphics* if printing the HTML directly).
+
+## Download
+
+- B&W PDF — [view](https://github.com/cnwangjie/helix-cheatsheet/blob/main/helix-cheatsheet-bw.pdf) · [raw download](https://github.com/cnwangjie/helix-cheatsheet/raw/main/helix-cheatsheet-bw.pdf) · [HTML source](https://github.com/cnwangjie/helix-cheatsheet/blob/main/helix-cheatsheet-bw.html)
+- Color PDF — [view](https://github.com/cnwangjie/helix-cheatsheet/blob/main/helix-cheatsheet-color.pdf) · [raw download](https://github.com/cnwangjie/helix-cheatsheet/raw/main/helix-cheatsheet-color.pdf) · [HTML source](https://github.com/cnwangjie/helix-cheatsheet/blob/main/helix-cheatsheet-color.html)
 
 ## Black & white version
 
