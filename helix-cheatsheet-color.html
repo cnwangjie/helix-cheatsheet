@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Helix Keymap Cheat Sheet</title>
+<style>
+  @page { size: A4 portrait; margin: 8mm 7mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Helvetica Neue", "Inter", Arial, sans-serif;
+    font-size: 7pt;
+    line-height: 1.28;
+    color: #1a1a1a;
+  }
+
+  /* ---- Header ---- */
+  header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    border-bottom: 2px solid #6b4ea0;
+    padding-bottom: 3px; margin-bottom: 6px;
+  }
+  header h1 { font-size: 15pt; font-weight: 800; letter-spacing: -.3px; color: #4a2f7a; }
+  header h1 .hx { color: #9b7fc7; }
+  header .meta { font-size: 6.5pt; color: #777; text-align: right; }
+
+  /* ---- Columns ---- */
+  .cols { column-count: 3; column-gap: 6px; }
+  @media print { .cols { column-count: 3; } }
+
+  .sec {
+    break-inside: avoid;
+    margin-bottom: 5px;
+    border: 0.6px solid #d9d2e6;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .sec > h2 {
+    font-size: 7.3pt; font-weight: 700; color: #fff;
+    background: #6b4ea0;
+    padding: 2px 5px;
+    letter-spacing: .2px;
+  }
+  /* mode accent colors */
+  .m-normal > h2  { background: #6b4ea0; }
+  .m-edit > h2    { background: #b5482f; }
+  .m-sel > h2     { background: #2f7a5a; }
+  .m-search > h2  { background: #1f6fa8; }
+  .m-goto > h2    { background: #a8761f; }
+  .m-space > h2   { background: #8a3f86; }
+  .m-window > h2  { background: #3f5fa8; }
+  .m-insert > h2  { background: #555; }
+  .m-misc > h2    { background: #5a5a5a; }
+
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 1px 5px; vertical-align: top; }
+  tr:nth-child(even) { background: #f4f1f9; }
+  td.k { white-space: nowrap; width: 1%; text-align: right; padding-right: 6px; }
+  td.d { color: #333; }
+
+  .key {
+    font-family: "SF Mono", "Menlo", "Consolas", monospace;
+    font-size: 6.4pt; font-weight: 600;
+    background: #ece7f4;
+    border: 0.5px solid #c5bada;
+    border-bottom-width: 1.3px;
+    border-radius: 3px;
+    padding: 0px 3px;
+    color: #3d2a63;
+    display: inline-block;
+    line-height: 1.4;
+  }
+  .key + .key { margin-left: 2px; }
+  .alt { color: #888; font-size: 6pt; }
+  .sub { font-size: 6.2pt; color: #6b4ea0; font-weight:700; padding: 2px 5px 0; display:block; text-transform: uppercase; letter-spacing:.3px;}
+
+  footer { margin-top: 5px; font-size: 6pt; color: #999; text-align: center; border-top: 0.6px solid #ddd; padding-top: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span class="hx">▟</span> Helix <span style="font-weight:400;color:#777;font-size:10pt;">Keymap Cheat Sheet</span></h1>
+  <div class="meta">
+    Normal mode unless noted · <b>TS</b> = Tree-sitter · <b>LSP</b> = language server<br>
+    docs.helix-editor.com/keymap.html
+  </div>
+</header>
+
+<div class="cols">
+
+  <!-- MOVEMENT -->
+  <div class="sec m-normal">
+    <h2>Movement</h2>
+    <table>
+      <tr><td class="k"><span class="key">h j k l</span></td><td class="d">Left / down / up / right</td></tr>
+      <tr><td class="k"><span class="key">w</span> <span class="key">b</span> <span class="key">e</span></td><td class="d">Next word start / prev start / next end</td></tr>
+      <tr><td class="k"><span class="key">W</span> <span class="key">B</span> <span class="key">E</span></td><td class="d">Same for WORD (whitespace-delimited)</td></tr>
+      <tr><td class="k"><span class="key">f</span> <span class="key">t</span></td><td class="d">Find / till next char</td></tr>
+      <tr><td class="k"><span class="key">F</span> <span class="key">T</span></td><td class="d">Find / till previous char</td></tr>
+      <tr><td class="k"><span class="key">Alt-.</span></td><td class="d">Repeat last f/t/T/F motion</td></tr>
+      <tr><td class="k"><span class="key">G</span></td><td class="d">Go to line number</td></tr>
+      <tr><td class="k"><span class="key">Home</span> <span class="key">End</span></td><td class="d">Start / end of line</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-b</span> <span class="key">Ctrl-f</span></td><td class="d">Page up / down</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-u</span> <span class="key">Ctrl-d</span></td><td class="d">Half page up / down</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-i</span> <span class="key">Ctrl-o</span></td><td class="d">Jumplist forward / backward</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-s</span></td><td class="d">Save selection to jumplist</td></tr>
+    </table>
+  </div>
+
+  <!-- CHANGES -->
+  <div class="sec m-edit">
+    <h2>Changes</h2>
+    <table>
+      <tr><td class="k"><span class="key">i</span> <span class="key">a</span></td><td class="d">Insert before / after selection</td></tr>
+      <tr><td class="k"><span class="key">I</span> <span class="key">A</span></td><td class="d">Insert at line start / end</td></tr>
+      <tr><td class="k"><span class="key">o</span> <span class="key">O</span></td><td class="d">Open line below / above</td></tr>
+      <tr><td class="k"><span class="key">c</span> <span class="key">Alt-c</span></td><td class="d">Change selection (Alt = no yank)</td></tr>
+      <tr><td class="k"><span class="key">d</span> <span class="key">Alt-d</span></td><td class="d">Delete selection (Alt = no yank)</td></tr>
+      <tr><td class="k"><span class="key">r</span> <span class="key">R</span></td><td class="d">Replace w/ char / w/ yanked text</td></tr>
+      <tr><td class="k"><span class="key">~</span></td><td class="d">Switch case</td></tr>
+      <tr><td class="k"><span class="key">`</span> <span class="key">Alt-`</span></td><td class="d">To lowercase / uppercase</td></tr>
+      <tr><td class="k"><span class="key">.</span></td><td class="d">Repeat last insert</td></tr>
+      <tr><td class="k"><span class="key">u</span> <span class="key">U</span></td><td class="d">Undo / redo</td></tr>
+      <tr><td class="k"><span class="key">Alt-u</span> <span class="key">Alt-U</span></td><td class="d">Earlier / later in history</td></tr>
+      <tr><td class="k"><span class="key">y</span></td><td class="d">Yank selection</td></tr>
+      <tr><td class="k"><span class="key">p</span> <span class="key">P</span></td><td class="d">Paste after / before</td></tr>
+      <tr><td class="k"><span class="key">"</span><span class="alt">reg</span></td><td class="d">Select register for yank/paste</td></tr>
+      <tr><td class="k"><span class="key">&gt;</span> <span class="key">&lt;</span></td><td class="d">Indent / unindent</td></tr>
+      <tr><td class="k"><span class="key">=</span></td><td class="d">Format selection (LSP)</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-a</span> <span class="key">Ctrl-x</span></td><td class="d">Increment / decrement number</td></tr>
+      <tr><td class="k"><span class="key">Q</span> <span class="key">q</span></td><td class="d">Record macro / play macro</td></tr>
+    </table>
+    <span class="sub">Shell</span>
+    <table>
+      <tr><td class="k"><span class="key">|</span> <span class="key">Alt-|</span></td><td class="d">Pipe selection (Alt = ignore output)</td></tr>
+      <tr><td class="k"><span class="key">!</span> <span class="key">Alt-!</span></td><td class="d">Run cmd, insert before / append after</td></tr>
+      <tr><td class="k"><span class="key">$</span></td><td class="d">Keep selections where cmd exits 0</td></tr>
+    </table>
+  </div>
+
+  <!-- SELECTION -->
+  <div class="sec m-sel">
+    <h2>Selection Manipulation</h2>
+    <table>
+      <tr><td class="k"><span class="key">s</span></td><td class="d">Select all regex matches in selection</td></tr>
+      <tr><td class="k"><span class="key">S</span></td><td class="d">Split selection on regex</td></tr>
+      <tr><td class="k"><span class="key">Alt-s</span></td><td class="d">Split selection on newlines</td></tr>
+      <tr><td class="k"><span class="key">Alt--</span> <span class="key">Alt-_</span></td><td class="d">Merge / merge consecutive selections</td></tr>
+      <tr><td class="k"><span class="key">&amp;</span> <span class="key">_</span></td><td class="d">Align in columns / trim whitespace</td></tr>
+      <tr><td class="k"><span class="key">;</span> <span class="key">Alt-;</span></td><td class="d">Collapse to cursor / flip anchor</td></tr>
+      <tr><td class="k"><span class="key">Alt-:</span></td><td class="d">Ensure forward direction</td></tr>
+      <tr><td class="k"><span class="key">,</span> <span class="key">Alt-,</span></td><td class="d">Keep / remove primary selection</td></tr>
+      <tr><td class="k"><span class="key">C</span> <span class="key">Alt-C</span></td><td class="d">Copy selection to next / prev line</td></tr>
+      <tr><td class="k"><span class="key">(</span> <span class="key">)</span></td><td class="d">Rotate main selection bwd / fwd</td></tr>
+      <tr><td class="k"><span class="key">Alt-(</span> <span class="key">Alt-)</span></td><td class="d">Rotate selection contents</td></tr>
+      <tr><td class="k"><span class="key">%</span></td><td class="d">Select entire file</td></tr>
+      <tr><td class="k"><span class="key">x</span></td><td class="d">Select line / extend to next</td></tr>
+      <tr><td class="k"><span class="key">X</span> <span class="key">Alt-x</span></td><td class="d">Extend / shrink to line bounds</td></tr>
+      <tr><td class="k"><span class="key">J</span> <span class="key">Alt-J</span></td><td class="d">Join lines (Alt = select space)</td></tr>
+      <tr><td class="k"><span class="key">K</span> <span class="key">Alt-K</span></td><td class="d">Keep / remove sel. matching regex</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-c</span></td><td class="d">Comment / uncomment</td></tr>
+    </table>
+    <span class="sub">Tree-sitter nodes</span>
+    <table>
+      <tr><td class="k"><span class="key">Alt-o</span> <span class="key">Alt-i</span></td><td class="d">Expand to parent / shrink node</td></tr>
+      <tr><td class="k"><span class="key">Alt-p</span> <span class="key">Alt-n</span></td><td class="d">Select prev / next sibling</td></tr>
+      <tr><td class="k"><span class="key">Alt-a</span> <span class="key">Alt-I</span></td><td class="d">Select all siblings / all children</td></tr>
+      <tr><td class="k"><span class="key">Alt-b</span> <span class="key">Alt-e</span></td><td class="d">Move to start / end of parent node</td></tr>
+    </table>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="sec m-search">
+    <h2>Search</h2>
+    <table>
+      <tr><td class="k"><span class="key">/</span> <span class="key">?</span></td><td class="d">Search forward / backward</td></tr>
+      <tr><td class="k"><span class="key">n</span> <span class="key">N</span></td><td class="d">Next / previous match</td></tr>
+      <tr><td class="k"><span class="key">*</span></td><td class="d">Search selection (word boundaries)</td></tr>
+      <tr><td class="k"><span class="key">Alt-*</span></td><td class="d">Search selection (raw)</td></tr>
+    </table>
+  </div>
+
+  <!-- MINOR MODE ENTRY -->
+  <div class="sec m-misc">
+    <h2>Enter Minor Modes</h2>
+    <table>
+      <tr><td class="k"><span class="key">v</span></td><td class="d">Select / extend mode</td></tr>
+      <tr><td class="k"><span class="key">g</span> <span class="key">m</span></td><td class="d">Goto mode / match mode</td></tr>
+      <tr><td class="k"><span class="key">z</span> <span class="key">Z</span></td><td class="d">View mode / sticky view</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-w</span></td><td class="d">Window mode</td></tr>
+      <tr><td class="k"><span class="key">Space</span></td><td class="d">Space mode</td></tr>
+      <tr><td class="k"><span class="key">:</span></td><td class="d">Command mode</td></tr>
+    </table>
+  </div>
+
+  <!-- GOTO -->
+  <div class="sec m-goto">
+    <h2>Goto Mode <span style="font-weight:400">(g)</span></h2>
+    <table>
+      <tr><td class="k"><span class="key">g g</span></td><td class="d">Line number / start of file</td></tr>
+      <tr><td class="k"><span class="key">g e</span></td><td class="d">End of file</td></tr>
+      <tr><td class="k"><span class="key">g h</span> <span class="key">g l</span></td><td class="d">Line start / end</td></tr>
+      <tr><td class="k"><span class="key">g s</span></td><td class="d">First non-whitespace char</td></tr>
+      <tr><td class="k"><span class="key">g |</span></td><td class="d">Go to column</td></tr>
+      <tr><td class="k"><span class="key">g t</span> <span class="key">g c</span> <span class="key">g b</span></td><td class="d">Top / middle / bottom of screen</td></tr>
+      <tr><td class="k"><span class="key">g d</span> <span class="key">g y</span></td><td class="d">Definition / type definition (LSP)</td></tr>
+      <tr><td class="k"><span class="key">g r</span> <span class="key">g i</span></td><td class="d">References / implementation (LSP)</td></tr>
+      <tr><td class="k"><span class="key">g a</span> <span class="key">g m</span></td><td class="d">Last accessed / modified file</td></tr>
+      <tr><td class="k"><span class="key">g n</span> <span class="key">g p</span></td><td class="d">Next / previous buffer</td></tr>
+      <tr><td class="k"><span class="key">g .</span></td><td class="d">Last modification in file</td></tr>
+      <tr><td class="k"><span class="key">g j</span> <span class="key">g k</span></td><td class="d">Move down / up textual line</td></tr>
+      <tr><td class="k"><span class="key">g f</span></td><td class="d">Go to file under selection</td></tr>
+      <tr><td class="k"><span class="key">g w</span></td><td class="d">Labels: jump to word</td></tr>
+    </table>
+  </div>
+
+  <!-- MATCH -->
+  <div class="sec m-sel">
+    <h2>Match Mode <span style="font-weight:400">(m)</span></h2>
+    <table>
+      <tr><td class="k"><span class="key">m m</span></td><td class="d">Go to matching bracket (TS)</td></tr>
+      <tr><td class="k"><span class="key">m i</span><span class="alt">o</span></td><td class="d">Select inside textobject</td></tr>
+      <tr><td class="k"><span class="key">m a</span><span class="alt">o</span></td><td class="d">Select around textobject</td></tr>
+      <tr><td class="k"><span class="key">m s</span><span class="alt">c</span></td><td class="d">Surround with char</td></tr>
+      <tr><td class="k"><span class="key">m r</span><span class="alt">fromto</span></td><td class="d">Replace surround char</td></tr>
+      <tr><td class="k"><span class="key">m d</span><span class="alt">c</span></td><td class="d">Delete surround char</td></tr>
+    </table>
+    <span class="sub">textobjects (o): w W p ( [ { &lt; " ' ` &nbsp; f c a t (TS)</span>
+  </div>
+
+  <!-- VIEW -->
+  <div class="sec m-misc">
+    <h2>View Mode <span style="font-weight:400">(z / Z sticky)</span></h2>
+    <table>
+      <tr><td class="k"><span class="key">z</span> <span class="key">c</span></td><td class="d">Center line vertically</td></tr>
+      <tr><td class="k"><span class="key">t</span> <span class="key">b</span></td><td class="d">Align line to top / bottom</td></tr>
+      <tr><td class="k"><span class="key">m</span></td><td class="d">Align middle (horizontal)</td></tr>
+      <tr><td class="k"><span class="key">j</span> <span class="key">k</span></td><td class="d">Scroll down / up</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-f</span> <span class="key">Ctrl-b</span></td><td class="d">Page down / up</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-d</span> <span class="key">Ctrl-u</span></td><td class="d">Half page down / up</td></tr>
+    </table>
+  </div>
+
+  <!-- WINDOW -->
+  <div class="sec m-window">
+    <h2>Window Mode <span style="font-weight:400">(Ctrl-w)</span></h2>
+    <table>
+      <tr><td class="k"><span class="key">v</span> <span class="key">s</span></td><td class="d">Vertical / horizontal split</td></tr>
+      <tr><td class="k"><span class="key">w</span></td><td class="d">Switch to next window</td></tr>
+      <tr><td class="k"><span class="key">h j k l</span></td><td class="d">Move to left/below/above/right split</td></tr>
+      <tr><td class="k"><span class="key">H J K L</span></td><td class="d">Swap window left/down/up/right</td></tr>
+      <tr><td class="k"><span class="key">q</span> <span class="key">o</span></td><td class="d">Close / keep only current window</td></tr>
+      <tr><td class="k"><span class="key">f</span> <span class="key">F</span></td><td class="d">Open file under sel. in h / v split</td></tr>
+    </table>
+  </div>
+
+  <!-- SPACE -->
+  <div class="sec m-space">
+    <h2>Space Mode <span style="font-weight:400">(Space)</span></h2>
+    <table>
+      <tr><td class="k"><span class="key">f</span> <span class="key">F</span></td><td class="d">File picker: workspace root / cwd</td></tr>
+      <tr><td class="k"><span class="key">b</span> <span class="key">j</span></td><td class="d">Buffer / jumplist picker</td></tr>
+      <tr><td class="k"><span class="key">g</span></td><td class="d">Changed file picker</td></tr>
+      <tr><td class="k"><span class="key">s</span> <span class="key">S</span></td><td class="d">Document / workspace symbols (LSP)</td></tr>
+      <tr><td class="k"><span class="key">d</span> <span class="key">D</span></td><td class="d">Document / workspace diagnostics</td></tr>
+      <tr><td class="k"><span class="key">k</span></td><td class="d">Hover documentation (LSP)</td></tr>
+      <tr><td class="k"><span class="key">r</span> <span class="key">a</span></td><td class="d">Rename symbol / code action (LSP)</td></tr>
+      <tr><td class="k"><span class="key">h</span></td><td class="d">Select symbol references (LSP)</td></tr>
+      <tr><td class="k"><span class="key">/</span> <span class="key">?</span></td><td class="d">Global search / command palette</td></tr>
+      <tr><td class="k"><span class="key">'</span></td><td class="d">Open last fuzzy picker</td></tr>
+      <tr><td class="k"><span class="key">y</span> <span class="key">Y</span></td><td class="d">Yank selections / main → clipboard</td></tr>
+      <tr><td class="k"><span class="key">p</span> <span class="key">P</span></td><td class="d">Paste clipboard after / before</td></tr>
+      <tr><td class="k"><span class="key">R</span></td><td class="d">Replace selection w/ clipboard</td></tr>
+      <tr><td class="k"><span class="key">c</span> <span class="key">C</span></td><td class="d">Line / block comment toggle</td></tr>
+    </table>
+  </div>
+
+  <!-- UNIMPAIRED -->
+  <div class="sec m-goto">
+    <h2>Unimpaired <span style="font-weight:400">[ prev / ] next</span></h2>
+    <table>
+      <tr><td class="k"><span class="key">]d</span> <span class="key">[d</span></td><td class="d">Next / prev diagnostic (LSP)</td></tr>
+      <tr><td class="k"><span class="key">]D</span> <span class="key">[D</span></td><td class="d">Last / first diagnostic in doc</td></tr>
+      <tr><td class="k"><span class="key">]f</span> <span class="key">[f</span></td><td class="d">Next / prev function (TS)</td></tr>
+      <tr><td class="k"><span class="key">]t</span> <span class="key">[t</span></td><td class="d">Next / prev type def (TS)</td></tr>
+      <tr><td class="k"><span class="key">]a</span> <span class="key">[a</span></td><td class="d">Next / prev argument (TS)</td></tr>
+      <tr><td class="k"><span class="key">]c</span> <span class="key">[c</span></td><td class="d">Next / prev comment (TS)</td></tr>
+      <tr><td class="k"><span class="key">]T</span> <span class="key">[T</span></td><td class="d">Next / prev test (TS)</td></tr>
+      <tr><td class="k"><span class="key">]p</span> <span class="key">[p</span></td><td class="d">Next / prev paragraph</td></tr>
+      <tr><td class="k"><span class="key">]g</span> <span class="key">[g</span></td><td class="d">Next / prev change</td></tr>
+      <tr><td class="k"><span class="key">]G</span> <span class="key">[G</span></td><td class="d">Last / first change</td></tr>
+      <tr><td class="k"><span class="key">]Spc</span> <span class="key">[Spc</span></td><td class="d">Add newline below / above</td></tr>
+    </table>
+  </div>
+
+  <!-- INSERT -->
+  <div class="sec m-insert">
+    <h2>Insert Mode</h2>
+    <table>
+      <tr><td class="k"><span class="key">Esc</span></td><td class="d">Back to normal mode</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-s</span></td><td class="d">Commit undo checkpoint</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-x</span></td><td class="d">Autocomplete</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-r</span></td><td class="d">Insert register content</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-w</span></td><td class="d">Delete previous word</td></tr>
+      <tr><td class="k"><span class="key">Alt-d</span></td><td class="d">Delete next word</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-u</span> <span class="key">Ctrl-k</span></td><td class="d">Delete to line start / end</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-h</span> <span class="key">Ctrl-d</span></td><td class="d">Delete prev / next char</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-j</span></td><td class="d">Insert newline</td></tr>
+    </table>
+  </div>
+
+  <!-- PICKER -->
+  <div class="sec m-misc">
+    <h2>Picker</h2>
+    <table>
+      <tr><td class="k"><span class="key">Tab</span> <span class="key">S-Tab</span></td><td class="d">Next / previous entry</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-n</span> <span class="key">Ctrl-p</span></td><td class="d">Next / previous entry</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-d</span> <span class="key">Ctrl-u</span></td><td class="d">Page down / up</td></tr>
+      <tr><td class="k"><span class="key">Home</span> <span class="key">End</span></td><td class="d">First / last entry</td></tr>
+      <tr><td class="k"><span class="key">Enter</span></td><td class="d">Open selected</td></tr>
+      <tr><td class="k"><span class="key">Alt-Enter</span></td><td class="d">Open in background, keep open</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-s</span> <span class="key">Ctrl-v</span></td><td class="d">Open horizontal / vertical split</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-t</span></td><td class="d">Toggle preview</td></tr>
+      <tr><td class="k"><span class="key">Esc</span></td><td class="d">Close picker</td></tr>
+    </table>
+  </div>
+
+  <!-- PROMPT -->
+  <div class="sec m-misc">
+    <h2>Prompt</h2>
+    <table>
+      <tr><td class="k"><span class="key">Esc</span></td><td class="d">Close prompt</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-b</span> <span class="key">Ctrl-f</span></td><td class="d">Backward / forward a char</td></tr>
+      <tr><td class="k"><span class="key">Alt-b</span> <span class="key">Alt-f</span></td><td class="d">Backward / forward a word</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-a</span> <span class="key">Ctrl-e</span></td><td class="d">Start / end of prompt</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-w</span> <span class="key">Alt-d</span></td><td class="d">Delete prev / next word</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-u</span> <span class="key">Ctrl-k</span></td><td class="d">Delete to start / end</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-s</span></td><td class="d">Insert word under doc cursor</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-r</span></td><td class="d">Insert register content</td></tr>
+      <tr><td class="k"><span class="key">Ctrl-p</span> <span class="key">Ctrl-n</span></td><td class="d">Previous / next history</td></tr>
+      <tr><td class="k"><span class="key">Tab</span></td><td class="d">Next completion item</td></tr>
+      <tr><td class="k"><span class="key">Enter</span></td><td class="d">Open / execute</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  Helix — a post-modern modal editor · Select-first, then act (verb after noun) · Generated cheat sheet for printing on A4
+</footer>
+
+</body>
+</html>
